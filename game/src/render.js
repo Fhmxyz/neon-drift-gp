@@ -198,9 +198,10 @@ export function drawCar(ctx, car, isPlayer, time) {
 }
 
 // Position pips above each rival, so the pack order reads mid-race.
-export function drawNameTag(ctx, car, position) {
+// `lift` staggers stacked tags when cars bunch up in a corner.
+export function drawNameTag(ctx, car, position, lift = 0) {
   ctx.save();
-  ctx.translate(car.x, car.y - 34);
+  ctx.translate(car.x, car.y - 34 - lift);
   ctx.fillStyle = 'rgba(8, 10, 16, 0.75)';
   const label = `${position} · ${car.def.name}`;
   ctx.font = 'bold 13px system-ui, sans-serif';

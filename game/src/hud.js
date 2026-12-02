@@ -61,7 +61,7 @@ export function drawHud(ctx, view, race) {
   ctx.fillText(`BEST ${fmtTime(player.bestLap)}`, view.w / 2, 72);
 
   // Top-right: speed + boost meter.
-  panel(ctx, view.w - 224, 12, 210, 74);
+  panel(ctx, view.w - 224, 12, 210, 88);
   ctx.fillStyle = '#ffffff';
   ctx.font = `bold 30px ${FONT}`;
   ctx.textAlign = 'right';
@@ -83,7 +83,7 @@ export function drawHud(ctx, view, race) {
   ctx.fillStyle = 'rgba(255,255,255,0.6)';
   ctx.font = `bold 12px ${FONT}`;
   ctx.textAlign = 'left';
-  ctx.fillText('NITRO [SHIFT]', view.w - 210, 86);
+  ctx.fillText('NITRO [SHIFT]', view.w - 210, 90);
 
   drawMinimap(ctx, view, race);
   if (player.offTrack) {
@@ -165,7 +165,7 @@ export function drawMenu(ctx, view, garage, selected) {
 
   // Track cards.
   const cardW = 218;
-  const cardH = 150;
+  const cardH = 164;
   const gap = 16;
   const totalW = TRACKS.length * cardW + (TRACKS.length - 1) * gap;
   let x = (view.w - totalW) / 2;
@@ -198,17 +198,17 @@ export function drawMenu(ctx, view, garage, selected) {
     ctx.stroke();
     ctx.fillStyle = '#ffffff';
     ctx.font = `bold 19px ${FONT}`;
-    ctx.fillText(t.name, x + cardW / 2, y + 108);
+    ctx.fillText(t.name, x + cardW / 2, y + 116);
     ctx.fillStyle = 'rgba(255,255,255,0.65)';
     ctx.font = `14px ${FONT}`;
-    ctx.fillText(t.tagline, x + cardW / 2, y + 130);
-    ctx.fillText(`${weatherLabel(t.weather)} · ${t.lengthMetres} m`, x + cardW / 2, y + 148);
+    ctx.fillText(t.tagline, x + cardW / 2, y + 138);
+    ctx.fillText(`${weatherLabel(t.weather)} · ${t.lengthMetres} m`, x + cardW / 2, y + 156);
     buttons.push({ id: `track:${i}`, x, y, w: cardW, h: cardH });
     x += cardW + gap;
   });
 
   // Garage: upgrades.
-  const gy = 372;
+  const gy = 388;
   ctx.fillStyle = '#ffffff';
   ctx.font = `bold 20px ${FONT}`;
   ctx.fillText('GARAGE — spend credits on upgrades', view.w / 2, gy);
@@ -236,7 +236,7 @@ export function drawMenu(ctx, view, garage, selected) {
   const bw = 300;
   const bh = 64;
   const bx = view.w / 2 - bw / 2;
-  const by = 500;
+  const by = 516;
   ctx.fillStyle = '#ffcf3f';
   ctx.beginPath();
   ctx.roundRect(bx, by, bw, bh, 12);

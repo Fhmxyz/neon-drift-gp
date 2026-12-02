@@ -9,10 +9,16 @@ export function aiInput(car, track, player, dt, time) {
   const def = car.def;
   const lookAhead = 150 + def.skill * 130;
   const target = pointAt(loop, car.progress + lookAhead);
+  // Each rival holds its own racing line across the track width, so the
+  // pack spreads out instead of queueing on the centreline.
+  const lineSeed = [...def.name].reduce((s, ch) => s + ch.charCodeAt(0), 0);
+  const lineOffset = ((lineSeed % 61) - 30);
+  const tx = target.x + -Math.sin(target.heading) * lineOffset;
+  const ty = target.y + Math.cos(target.heading) * lineOffset;
 
   // Steering: angle to the target point, relative to current heading.
-  const dx = target.x - car.x;
-  const dy = target.y - car.y;
+  const dx = tx - car.x;
+  const dy = ty - car.y;
   const want = Math.atan2(dy, dx);
   let diff = want - car.heading;
   while (diff > Math.PI) diff -= 2 * Math.PI;
@@ -20,7 +26,6 @@ export function aiInput(car, track, player, dt, time) {
   let steer = Math.max(-1, Math.min(1, diff * 2.4));
 
   // Corner ahead? Brake early: sample curvature 220m up the road.
-  const ahead = pointAt(loop, car.progress + 220);
   const idx = Math.round((car.progress + 220) / loop.length * loop.points.length) % loop.points.length;
   const curve = Math.abs(curvatureAt(loop, idx));
   const cornerSpeed = curve > 0.0009 ? 150 : curve > 0.0005 ? 210 : 320;

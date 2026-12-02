@@ -147,7 +147,7 @@ export function separateCars(a, b) {
   const dx = b.x - a.x;
   const dy = b.y - a.y;
   const d = Math.hypot(dx, dy);
-  const min = 34;
+  const min = 46;
   if (d > 0.01 && d < min) {
     const push = (min - d) / 2;
     const nx = dx / d;

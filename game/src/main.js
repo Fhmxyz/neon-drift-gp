@@ -39,9 +39,9 @@ let buttons = [];
 window.addEventListener('keydown', (e) => {
   if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
   keys.add(e.key.toLowerCase());
-  if (e.key === 'Escape' && (state === 'race' || state === 'results' || state === 'countdown')) toMenu();
-  if ((e.key === 'r' || e.key === 'R') && state === 'race') startRace(state.track);
-  if (e.key === 'Enter' && state === 'menu') startRace(TRACKS[state.selected]);
+  if (e.key === 'Escape' && (state.mode === 'race' || state.mode === 'results' || state.mode === 'countdown')) toMenu();
+  if ((e.key === 'r' || e.key === 'R') && state.mode === 'race') startRace(state.track);
+  if (e.key === 'Enter' && state.mode === 'menu') startRace(TRACKS[state.selected]);
 });
 window.addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
 canvas.addEventListener('click', (e) => {
@@ -267,7 +267,7 @@ function draw() {
   const ordered = [...raceRef.cars].sort((a, b) => (a === player ? 1 : 0) - (b === player ? 1 : 0));
   for (const car of ordered) drawCar(ctx, car, car === player, raceRef.time);
   for (const car of raceRef.cars) {
-    if (car !== player) drawNameTag(ctx, car, raceRef.positions.get(car));
+    if (car !== player) drawNameTag(ctx, car, raceRef.positions.get(car), (raceRef.cars.indexOf(car) % 3) * 18);
   }
   drawParticles(ctx, particles);
   ctx.restore();
@@ -319,6 +319,7 @@ window.__NDG = {
   get playerLap() { return race ? race.player.lap : 0; },
   get playerPosition() { return race ? race.positions.get(race.player) : 0; },
   get playerSpeed() { return race ? Math.abs(race.player.speed) : 0; },
+  get playerHeading() { return race ? race.player.heading : 0; },
   get raceTime() { return race ? race.time : 0; },
   get credits() { return garage.credits; },
   startRace: (id) => startRace(trackById(id)),
